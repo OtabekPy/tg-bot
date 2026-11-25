@@ -10,3 +10,4 @@ for i in b:
         dicts[i]=1
 for key,value in dicts.items():
     print(key,value)
+
