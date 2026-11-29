@@ -9,4 +9,7 @@ commit your files to git hub
 git commit -m 'any message'
 
 push to github
-git pus
+git pusH
+
+
+

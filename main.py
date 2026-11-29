@@ -10,6 +10,7 @@ from weather import longtitude, getWeather
 from informations import info
 from aiogram import Bot, Dispatcher
 from aiogram.filters import CommandStart, Command
+from photos import country
 from aiogram.types import Message
 
 load_dotenv()
@@ -124,6 +125,34 @@ async def infor(message: Message) -> None:
 
     except (KeyError, IndexError, TypeError):
         await message.answer("Country not found. Please try again.")
+
+
+@dp.message(Command("photos"))
+async def get_photos(message: Message) -> None:
+    parts = message.text.split(maxsplit=1)
+
+    if len(parts) < 2:
+        await message.answer("Example: /info Latvia")
+        return
+
+    words = parts[1]
+
+    if not words:
+        await message.answer("Please enter a country name.")
+        return
+    try:
+        bs=country(words)
+
+        for photo in bs["results"][:10]:
+            image_url = photo["urls"]["regular"]
+            description = photo["alt_description"]
+
+            await message.answer_photo(
+                photo=image_url,
+                caption=description
+            )
+    except TypeError:
+        await message.answer("Nice try!")
 
 async def main():
     bot = Bot(token=getenv("BOT_TOKEN"))
